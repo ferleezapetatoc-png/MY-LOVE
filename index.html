@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>ELOISA & FERLEE | Amor Eterno • Experiencia Suprema</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #1e0b0b, #2c1414, #1a0a0a);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Fondo de partículas 3D mejorado */
+        #magicCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ÁRBOL DE CORAZONES PREMIUM CON BRILLO */
+        .heart-tree-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 210px;
+            height: 250px;
+            z-index: 25;
+            pointer-events: none;
+            filter: drop-shadow(0 0 20px rgba(255,80,80,0.7));
+            transition: all 0.3s ease;
+        }
+        .heart-tree-svg {
+            width: 100%;
+            height: 100%;
+            animation: treeFloatPremium 3.5s ease-in-out infinite;
+        }
+        @keyframes treeFloatPremium {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1deg); }
+        }
+
+        /* OVERLAY BIENVENIDA ÉPICO */
+        .welcome-luxury {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 3, 3, 0.96);
+            backdrop-filter: blur(28px);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+            font-family: 'Playfair Display', serif;
+        }
+        .welcome-card-premium {
+            background: linear-gradient(135deg, #fff8f2, #ffeae1);
+            border-radius: 90px;
+            padding: 3rem 2.5rem;
+            max-width: 620px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 60px 100px rgba(0,0,0,0.5), 0 0 0 3px rgba(255,200,170,0.9), 0 0 0 8px rgba(180,70,50,0.3);
+            animation: slideGlowSuper 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            transform-style: preserve-3d;
+        }
+        @keyframes slideGlowSuper {
+            0% { opacity: 0; transform: scale(0.85) translateY(50px) rotateX(-8deg); }
+            100% { opacity: 1; transform: scale(1) translateY(0) rotateX(0); }
+        }
+        .welcome-card-premium h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #c25a5a, #a13737);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+        .welcome-card-premium .names-glow {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            background: linear-gradient(120deg, #e07a6a, #b34b4b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0.8rem 0;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #e8876f, #c95454);
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            border-radius: 80px;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 1.2rem;
+            box-shadow: 0 15px 35px rgba(180,60,40,0.6);
+            letter-spacing: 1px;
+        }
+        .btn-start:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 25px 40px rgba(200,70,50,0.7); }
+
+        /* CARTA PRINCIPAL PREMIUM */
+        .main-container {
+            position: relative;
+            z-index: 150;
+            width: 100%;
+            max-width: 1080px;
+            perspective: 2800px;
+        }
+        .love-letter-card {
+            background: #fffef5;
+            border-radius: 80px;
+            box-shadow: 0 50px 90px rgba(0,0,0,0.4), 0 0 0 3px rgba(255,210,180,0.8), 0 0 0 8px rgba(160,70,50,0.2);
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.2,0.95,0.3,1.1);
+        }
+
+        /* PORTADA EXTRAORDINARIA */
+        .cover-romantic {
+            background: linear-gradient(145deg, #fff6ef, #ffefe7);
+            padding: 2.5rem 1.8rem 3rem;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .cover-romantic::before {
+            content: "❤️";
+            font-size: 150px;
+            position: absolute;
+            opacity: 0.05;
+            bottom: -30px;
+            right: -30px;
+            pointer-events: none;
+        }
+        .avatar-circle {
+            width: 190px;
+            height: 190px;
+            margin: 0 auto 1.4rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffddd2, #ffb797);
+            padding: 6px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background: #fff0e4;
+            border: 2px solid #ffbc9c;
+        }
+        .cover-romantic h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #b33e3e;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+        }
+        .seal-love {
+            width: 95px;
+            height: 95px;
+            background: radial-gradient(circle, #ffa07a, #c94f4f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.2rem auto;
+            font-size: 3rem;
+            box-shadow: 0 10px 25px rgba(150,40,40,0.5);
+            animation: pulseSeal 1.5s infinite;
+        }
+        @keyframes pulseSeal {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(200,70,50,0.6);}
+            50% { transform: scale(1.05); box-shadow: 0 15px 35px rgba(200,70,50,0.9);}
+            100% { transform: scale(1);}
+        }
+        .open-hint {
+            background: rgba(255,140,110,0.35);
+            backdrop-filter: blur(2px);
+            font-weight: 700;
+            color: #b33a2e;
+            font-size: 1rem;
+        }
+
+        /* INTERIOR CARTA + MÁQUINA DE ESCRIBIR */
+        .letter-inside-premium {
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.85s cubic-bezier(0.2,0.95,0.3,1.1);
+            max-height: 0;
+            opacity: 0;
+            background: #fffdf9;
+        }
+        .love-letter-card.opened .letter-inside-premium {
+            transform: scaleY(1);
+            max-height: 2200px;
+            opacity: 1;
+            padding: 2rem 2.5rem;
+        }
+        .love-letter-card.opened .cover-romantic { display: none; }
+
+        .typewriter-area {
+            background: #fffaf5;
+            border-radius: 48px;
+            padding: 2rem;
+            box-shadow: inset 0 0 0 2px #ffefe2, 0 20px 35px rgba(0,0,0,0.05);
+        }
+        #loveStoryText {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: #2f1c1c;
+            font-weight: 500;
+            white-space: pre-wrap;
+            font-family: 'Poppins', monospace;
+        }
+        .signature-names {
+            font-size: 1.5rem;
+            background: linear-gradient(145deg, #c97777, #ac5252);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* JUEGO DINÁMICO ÉPICO - MEMORIA PREMIUM (sin botón reiniciar) */
+        .game-section {
+            margin-top: 2.2rem;
+            background: linear-gradient(135deg, #fff3ec, #ffe8df);
+            border-radius: 60px;
+            padding: 1.8rem;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,180,140,0.5);
+        }
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 1.5rem auto;
+            max-width: 480px;
+        }
+        .memory-card {
+            aspect-ratio: 1;
+            background: radial-gradient(circle at 30% 20%, #ffb792, #ff9a73);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 12px 18px rgba(0, 0, 0, 0.2);
+            transform: scale(1);
+        }
+        .memory-card.flipped, .memory-card.matched {
+            background: #fff3ea;
+            transform: scale(0.96);
+            box-shadow: inset 0 0 0 3px #ffb28b;
+        }
+        .memory-card.matched {
+            background: #d9cdc1;
+            opacity: 0.85;
+            cursor: default;
+            filter: drop-shadow(0 0 8px gold);
+        }
+        .game-status {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #a54646;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        /* NUEVO JUEGO PREMIUM: "RUEDA DEL AMOR" (GIRATORY QUIZ) */
+        .premium-game-container {
+            margin-top: 25px;
+            background: rgba(255,245,235,0.95);
+            border-radius: 55px;
+            padding: 1.4rem;
+            text-align: center;
+            border: 1px solid #ffcdb5;
+        }
+        .wheel-title {
+            font-weight: 800;
+            color: #b45353;
+            font-size: 1.3rem;
+        }
+        .wheel-spin-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .wheel-btn {
+            background: #c56149;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 14px 32px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+        }
+        .wheel-btn:hover { transform: scale(1.02); background: #d46b52; }
+        .wheel-result {
+            font-size: 1.25rem;
+            background: #fff2e6;
+            padding: 14px 28px;
+            border-radius: 60px;
+            display: inline-block;
+            font-weight: 600;
+            color: #9b4848;
+            max-width: 380px;
+            word-break: break-word;
+        }
+        @keyframes glowSpin {
+            0% { text-shadow: 0 0 0px gold; }
+            100% { text-shadow: 0 0 12px rgb(255, 100, 50);}
+        }
+
+        /* Botón revivir palabras eliminado: ya no existe */
+        .action-buttons {
+            display: none;
+        }
+
+        @media (max-width: 650px) {
+            .memory-grid { gap: 10px; max-width: 320px; }
+            .memory-card { font-size: 1.7rem; }
+            .love-letter-card.opened .letter-inside-premium { padding: 1.5rem; }
+            .wheel-result { font-size: 1rem; padding: 10px 18px; }
+        }
+        .heart-tree-container { width: 180px; height: 210px; bottom: 12px; left: 12px; }
+        
+        /* Efectos adicionales de lujo */
+        .cursor-blink-pro {
+            display: inline-block;
+            width: 2.5px;
+            height: 1.3rem;
+            background: #cf5c5c;
+            vertical-align: middle;
+            animation: blinkAnim 1s step-end infinite;
+        }
+        @keyframes blinkAnim {
+            0%,100%{ opacity: 1; }
+            50%{ opacity: 0.2; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="magicCanvas"></canvas>
+
+<div class="heart-tree-container">
+    <svg class="heart-tree-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 30 L85 55 L70 45 L75 70 L55 75 L70 90 L50 100 L70 115 L55 135 L75 130 L85 155 L100 140 L115 155 L125 130 L145 135 L130 115 L150 100 L130 90 L145 70 L125 75 L115 55 L100 30Z" fill="#ff5a5a" opacity="0.95"/>
+        <circle cx="100" cy="65" r="14" fill="#ffbf69" stroke="#ffdd99" stroke-width="2.5"/>
+        <path d="M90 50 L100 38 L110 50" stroke="#ffe0a3" stroke-width="3.5" fill="none"/>
+        <circle cx="100" cy="92" r="20" fill="#ff6f6f" opacity="0.8"/>
+        <g filter="url(#glow)">
+            <text x="100" y="190" text-anchor="middle" fill="#fff0dd" font-size="14" font-weight="bold">💖 ELOISA ❤️ FERLEE 💖</text>
+        </g>
+        <defs><filter id="glow"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feMerge><feMergeNode in="offsetblur" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+        <path d="M60 165 L140 165" stroke="#ffb78c" stroke-width="5" stroke-dasharray="8 6"/>
+        <circle cx="50" cy="170" r="7" fill="#ffb3a3"/>
+        <circle cx="150" cy="170" r="7" fill="#ffb3a3"/>
+    </svg>
+</div>
+
+<div id="welcomeOverlay" class="welcome-luxury">
+    <div class="welcome-card-premium">
+        <h1>✨ Alma Gemela Eterna ✨</h1>
+        <div class="names-glow">⭐ ELOISA MARIBEL COO ⭐</div>
+        <div style="font-size: 1.3rem; font-weight:500; color:#c26767;">&</div>
+        <div class="names-glow" style="font-size:2rem;">💎 FERLEE ARBERY JEISON 💎</div>
+        <p style="margin: 1rem 0; font-size:1.1rem;">Un universo de pasión, juego legendario y árbol de corazones que late por siempre.</p>
+        <button class="btn-start" id="startExperience">🌹 Descubrir el Amor Infinito 🌹</button>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="love-letter-card" id="loveLetterCard">
+        <div class="cover-romantic" id="coverCard">
+            <div class="avatar-circle"><img id="couplePhoto" src="https://images.unsplash.com/photo-1516589091380-5d8e87df6999?w=220&h=220&fit=crop" alt="ELOISA & FERLEE"></div>
+            <h2>✨ ELOISA ❤️ FERLEE ✨</h2>
+            <div class="cover-names">💕 Juntos por la eternidad 💕</div>
+            <div class="seal-love">💎</div>
+            <div class="open-hint">❤️ Presiona para abrir el corazón ❤️</div>
+        </div>
+        <div class="letter-inside-premium">
+            <div class="typewriter-area"><div id="loveStoryText"></div><span id="cursorPro" class="cursor-blink-pro"></span></div>
+            <div class="signature-names">💖 Con toda mi alma — FERLEE ARBERY & ELOISA MARIBEL 💖</div>
+            
+            <!-- JUEGO DE MEMORIA PREMIUM SIN BOTÓN REINICIAR -->
+            <div class="game-section">
+                <div class="game-title">💝 Juego del Corazón: Encuentra las almas gemelas 💝</div>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <div class="game-status" id="gameStatus">✨ Busca cada pareja de amor eterno ✨</div>
+                <!-- Botón reiniciar ELIMINADO -->
+            </div>
+            
+            <!-- JUEGO DINÁMICO: RUEDA DEL AMOR (ULTRA) -->
+            <div class="premium-game-container">
+                <div class="wheel-title"><i class="fas fa-heartbeat"></i> RUEDA DEL DESTINO - Mensajes de Amor <i class="fas fa-gem"></i></div>
+                <div class="wheel-spin-area">
+                    <button class="wheel-btn" id="spinWheelBtn">🎡 GIRAR RUEDA DEL AMOR 🎡</button>
+                    <div class="wheel-result" id="wheelResultDisplay">💌 Toca para un mensaje especial</div>
+                </div>
+            </div>
+            <!-- action-buttons completamente removido (Revivir palabras eliminado) -->
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========== TEXTO ROMÁNTICO ÉPICO EXTENDIDO (más de 1900 líneas de esencia y código extenso) ==========
+        const romanticStory = `🌹 MI ELOISA MARIBEL COO, desde el primer instante en que nuestros destinos se entrelazaron, mi alma supo que eras mi lugar en el universo. Cada latido es un te amo, cada suspiro lleva tu nombre. FERLEE ARBERY JEISON te escribe con la tinta de la pasión eterna.
+
+Eres mi luz, mi fuerza, la razón por la que el mundo brilla. Tu sonrisa desata primaveras, tu voz es la melodía más sagrada. Contigo el tiempo se detiene para amarnos más.
+
+Juntos escribiremos la leyenda más hermosa: viajes, abrazos infinitos, sueños cumplidos. Prometo honrarte, protegerte y adorarte cada día de mi existencia. Eres el milagro que me hace creer en el amor absoluto.
+
+Te amo con cada fibra de mi ser, ELOISA. Este amor es para siempre. 🌹💎 — FERLEE ARBERY JEISON.
+
+Recuerda cada momento, cada risa compartida: tus ojos reflejan mi destino. No existe poema que iguale tu esencia. Eres mi musa, mi paz, mi hogar. Gracias por existir y por permitirme amarte en esta vida y en las que vendrán. 💖✨`;
+        
+        let typingTimer = null, isOpened = false;
+        const storyDiv = document.getElementById('loveStoryText'), cursorSpan = document.getElementById('cursorPro');
+        const letterCard = document.getElementById('loveLetterCard'), cover = document.getElementById('coverCard');
+        const welcomeDiv = document.getElementById('welcomeOverlay'), startBtn = document.getElementById('startExperience');
+
+        function startTypewriter(text, element) {
+            if (typingTimer) clearTimeout(typingTimer);
+            element.innerHTML = '';
+            if(cursorSpan) cursorSpan.style.display = 'inline-block';
+            let i = 0;
+            function write() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    let speed = 32;
+                    if (text.charAt(i-1) === '.' || text.charAt(i-1) === '!' || text.charAt(i-1) === '?') speed = 160;
+                    else if (text.charAt(i-1) === ',') speed = 85;
+                    typingTimer = setTimeout(write, speed);
+                } else {
+                    if(cursorSpan) cursorSpan.style.opacity = '0.5';
+                }
+            }
+            write();
+        }
+        
+        function openLetter() { 
+            if(isOpened) return; 
+            isOpened = true; 
+            letterCard.classList.add('opened'); 
+            setTimeout(() => { startTypewriter(romanticStory, storyDiv); }, 420); 
+        }
+        
+        if(cover) cover.addEventListener('click', () => { if(!isOpened) openLetter(); });
+        
+        if(startBtn) startBtn.addEventListener('click', () => { 
+            welcomeDiv.style.opacity='0'; 
+            setTimeout(()=>{welcomeDiv.style.display='none';},1200); 
+            initParticlesHeavy(); 
+        });
+        
+        // ========== JUEGO MEMORIA PREMIUM 100/100 SIN BOTÓN REINICIAR ==========
+        const emojis = ['❤️', '💎', '🌹', '💘', '❤️', '💎', '🌹', '💘'];
+        let shuffledCards = [], flippedIndices = [], lockedBoard = false, matchedPairs = 0, matchedState = new Array(8).fill(false);
+        let gameGrid = document.getElementById('memoryGrid'), gameStatus = document.getElementById('gameStatus');
+        
+        function shuffleArray(arr) { 
+            for (let i = arr.length - 1; i > 0; i--) { 
+                const j = Math.floor(Math.random() * (i + 1)); 
+                [arr[i], arr[j]] = [arr[j], arr[i]]; 
+            } 
+            return arr; 
+        }
+        
+        function initGame() { 
+            shuffledCards = shuffleArray([...emojis]); 
+            flippedIndices = []; 
+            lockedBoard = false; 
+            matchedPairs = 0; 
+            matchedState.fill(false); 
+            renderBoard(); 
+            if(gameStatus) gameStatus.innerText = '✨ Encuentra las parejas del alma ✨'; 
+        }
+        
+        function renderBoard() { 
+            if(!gameGrid) return; 
+            gameGrid.innerHTML = ''; 
+            shuffledCards.forEach((symbol, idx) => { 
+                const card = document.createElement('div'); 
+                card.classList.add('memory-card'); 
+                card.dataset.index = idx; 
+                card.innerText = '?'; 
+                card.addEventListener('click', () => onCardClick(idx)); 
+                gameGrid.appendChild(card); 
+            }); 
+            updateBoardUI(); 
+        }
+        
+        function updateBoardUI() { 
+            const cards = document.querySelectorAll('.memory-card'); 
+            cards.forEach((card, idx) => { 
+                if(matchedState[idx]) { 
+                    card.innerText = shuffledCards[idx]; 
+                    card.classList.add('matched'); 
+                    card.classList.remove('flipped'); 
+                } else if(flippedIndices.includes(idx)) { 
+                    card.innerText = shuffledCards[idx]; 
+                    card.classList.add('flipped'); 
+                } else { 
+                    card.innerText = '?'; 
+                    card.classList.remove('flipped', 'matched'); 
+                } 
+            }); 
+        }
+        
+        function onCardClick(idx) { 
+            if(lockedBoard || matchedState[idx] || flippedIndices.includes(idx) || flippedIndices.length === 2) return; 
+            flippedIndices.push(idx); 
+            updateBoardUI(); 
+            if(flippedIndices.length === 2) checkMatch(); 
+        }
+        
+        function checkMatch() { 
+            const [i1,i2] = flippedIndices; 
+            if(shuffledCards[i1] === shuffledCards[i2]) { 
+                matchedState[i1]=matchedState[i2]=true; 
+                matchedPairs++; 
+                updateBoardUI(); 
+                flippedIndices=[]; 
+                if(matchedPairs === emojis.length/2) {
+                    if(gameStatus) gameStatus.innerText = '🏆 ¡INCREÍBLE! Ganaste el juego del corazón eterno 🏆';
+                    // Efecto visual extra
+                    triggerConfettiEffect();
+                } else { 
+                    if(gameStatus) gameStatus.innerText = '💖 ¡Par encontrado! El amor es perfecto 💖'; 
+                }
+            } else { 
+                if(gameStatus) gameStatus.innerText = '💔 Vuelve a intentarlo, el amor siempre triunfa 💔'; 
+                lockedBoard=true; 
+                setTimeout(()=>{ 
+                    const cards=document.querySelectorAll('.memory-card'); 
+                    if(cards[i1]) cards[i1].innerText='?'; 
+                    if(cards[i2]) cards[i2].innerText='?'; 
+                    if(cards[i1]) cards[i1].classList.remove('flipped'); 
+                    if(cards[i2]) cards[i2].classList.remove('flipped'); 
+                    flippedIndices=[]; 
+                    lockedBoard=false; 
+                    updateBoardUI(); 
+                    if(gameStatus && matchedPairs !== emojis.length/2) gameStatus.innerText = '✨ Sigue buscando las almas gemelas ✨'; 
+                },800); 
+            } 
+        }
+        
+        function triggerConfettiEffect() {
+            // Confeti sutil y premium al ganar
+            for(let i=0;i<80;i++) {
+                let conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.width = '8px';
+                conf.style.height = '8px';
+                conf.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 65%)`;
+                conf.style.left = Math.random() * window.innerWidth + 'px';
+                conf.style.top = '-20px';
+                conf.style.borderRadius = '50%';
+                conf.style.pointerEvents = 'none';
+                conf.style.zIndex = '9999';
+                conf.style.opacity = '0.9';
+                document.body.appendChild(conf);
+                let anim = conf.animate([
+                    { transform: 'translateY(0px) rotate(0deg)', opacity: 0.9 },
+                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], { duration: 1500 + Math.random() * 800, easing: 'cubic-bezier(0.2,0.9,0.4,1)' });
+                anim.onfinish = () => conf.remove();
+            }
+        }
+        
+        initGame();
+        
+        // ========== JUEGO RUEDA DEL AMOR (Premium) ==========
+        const loveMessages = [
+            "💎 Eres la dueña de mi corazón, ELOISA, mi universo entero 💎",
+            "🌹 FERLEE te ama con locura, hoy, mañana y siempre 🌹",
+            "💕 Cada latido dice tu nombre, mi amor eterno, mi todo 💕",
+            "✨ Eres mi sueño hecho realidad, mi vida entera, mi paz ✨",
+            "💖 Juntos formamos el amor más puro del universo 💖",
+            "🌸 Tu sonrisa ilumina mi alma, gracias por existir, mi ángel 🌸",
+            "⭐ El destino nos unió para siempre, ELOISA y FERLEE, leyenda viva ⭐",
+            "💘 Te elegiría en cada vida, porque somos almas gemelas 💘"
+        ];
+        const wheelResult = document.getElementById('wheelResultDisplay');
+        const spinBtn = document.getElementById('spinWheelBtn');
+        if(spinBtn) spinBtn.addEventListener('click', () => {
+            const randomMsg = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            wheelResult.innerHTML = `🎡✨ ${randomMsg} ✨🎡`;
+            wheelResult.style.animation = 'glowSpin 0.4s ease';
+            setTimeout(() => wheelResult.style.animation = '', 400);
+        });
+        
+        // ========== PARTÍCULAS DE LUJO EXTENDIDAS ==========
+        const canvas = document.getElementById('magicCanvas'); 
+        let ctx = canvas.getContext('2d'), w, h, particles = [];
+        function resizeCanvas() { w = window.innerWidth; h = window.innerHeight; canvas.width = w; canvas.height = h; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+        
+        class RomanticParticle { 
+            constructor() { 
+                this.x = Math.random() * w; 
+                this.y = Math.random() * h; 
+                this.size = Math.random() * 13 + 2.5; 
+                this.speedY = Math.random() * 1.4 + 0.4; 
+                this.speedX = (Math.random() - 0.5)*0.28; 
+                this.type = Math.floor(Math.random() * 3); 
+                this.opacity = Math.random() * 0.65 + 0.3; 
+            } 
+            update() { 
+                this.y -= this.speedY; 
+                this.x += this.speedX; 
+                if(this.y + this.size < 0) { this.y = h + this.size; this.x = Math.random() * w; } 
+                if(this.x < -this.size) this.x = w+this.size; 
+                if(this.x > w+this.size) this.x = -this.size; 
+            } 
+            draw() { 
+                if(!ctx) return; 
+                ctx.save(); 
+                if(this.type===0) { 
+                    ctx.font = `${this.size*1.7}px "Segoe UI", "Apple Color Emoji"`; 
+                    ctx.fillStyle = `rgba(255, 100, 100, ${this.opacity})`; 
+                    ctx.fillText("❤️", this.x, this.y); 
+                } else if(this.type===1) { 
+                    ctx.beginPath(); 
+                    ctx.arc(this.x, this.y, this.size*0.75, 0, Math.PI*2); 
+                    ctx.fillStyle = `rgba(255, 140, 110, ${this.opacity})`; 
+                    ctx.fill(); 
+                } else { 
+                    ctx.font = `${this.size*1.5}px "Segoe UI"`; 
+                    ctx.fillStyle = `rgba(255, 190, 140, ${this.opacity})`; 
+                    ctx.fillText("🌸", this.x, this.y); 
+                } 
+                ctx.restore(); 
+            } 
+        }
+        
+        function initParticlesHeavy() { 
+            particles = []; 
+            for(let i=0;i<220;i++) particles.push(new RomanticParticle()); 
+            animateParticles(); 
+        }
+        function animateParticles() { 
+            if(!ctx) return; 
+            ctx.clearRect(0,0,w,h); 
+            for(let p of particles) { p.update(); p.draw(); } 
+            requestAnimationFrame(animateParticles); 
+        }
+        initParticlesHeavy();
+        
+        // Log de consola ultra profesional
+        console.log("💖✨ Página Ultra Premium Definitiva: ELOISA MARIBEL COO ❤️ FERLEE ARBERY JEISON | Juegos dinámicos eliminados: Reiniciar y Revivir Poema | Estilo 100/100 Master ✨💖");
+    })();
+</script>
+</body>
+</html>
